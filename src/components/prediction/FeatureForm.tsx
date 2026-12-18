@@ -1,10 +1,12 @@
 import { ChartColumn, LoaderCircle, Sparkles } from 'lucide-react'
-import { useState, type SubmitEvent } from 'react'
+import { useState, type ReactNode, type SubmitEvent } from 'react'
 import type { FeatureValues } from '../../types/api'
 import { validate, type FeatureGroup } from '../../utils/features'
 
 interface FeatureFormProps {
   subtitle: string
+  /** The Quick / Advanced buttons */
+  tabs: ReactNode
   groups: FeatureGroup[]
   note: string
   loading: boolean
@@ -12,7 +14,7 @@ interface FeatureFormProps {
 }
 
 /** A form for any list of measurements: 10 for Quick Input, 30 later for Advanced. */
-export function FeatureForm({ subtitle, groups, note, loading, onSubmit }: FeatureFormProps) {
+export function FeatureForm({ subtitle, tabs, groups, note, loading, onSubmit }: FeatureFormProps) {
   const features = groups.flatMap((group) => group.features)
   // What the user typed, kept as text so "0." or "" can be typed freely
   const [values, setValues] = useState<Record<string, string>>({})
@@ -56,6 +58,7 @@ export function FeatureForm({ subtitle, groups, note, loading, onSubmit }: Featu
           Input Tumor Features
         </h2>
         <p className="mt-1 text-muted">{subtitle}</p>
+        <div className="mt-4">{tabs}</div>
 
         <div className="mt-4 flex gap-4 text-sm font-medium text-nav-active dark:text-indigo-300">
           <button type="button" onClick={fillExample} className="hover:underline">

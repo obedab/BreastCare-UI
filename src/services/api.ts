@@ -42,3 +42,6 @@ export const getHealth = () => request<Health>('/health')
 
 export const predictQuick = (values: FeatureValues) =>
   postJson<PredictionResult>('/predict/quick', values)
+
+export const predictAdvanced = (values: FeatureValues) =>
+  postJson<PredictionResult>('/predict', values)

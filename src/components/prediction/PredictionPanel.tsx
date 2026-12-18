@@ -1,18 +1,54 @@
 import { useState } from 'react'
-import { ApiError, predictQuick } from '../../services/api'
+import { ApiError, predictAdvanced, predictQuick } from '../../services/api'
 import type { FeatureValues, PredictionResult } from '../../types/api'
-import { QUICK_GROUPS } from '../../utils/features'
+import { ADVANCED_GROUPS, QUICK_GROUPS } from '../../utils/features'
 import { FeatureForm } from './FeatureForm'
 import { ResultCard } from './ResultCard'
 
-/** The input form, and the result next to it. */
+/** Everything that differs between the two tabs */
+const TABS = {
+  quick: {
+    label: 'Quick Input',
+    subtitle:
+      'Enter the 10 main measurements from the patient’s cell sample, as reported from the microscope image.',
+    note: 'Quick Input uses a smaller model. Fill all 30 measurements in Advanced for a more accurate prediction.',
+    groups: QUICK_GROUPS,
+    predict: predictQuick,
+  },
+  advanced: {
+    label: 'Advanced',
+    subtitle:
+      'Enter all 30 measurements from the patient’s cell sample: the average, the variation and the most abnormal cells.',
+    note: 'All 30 measurements are needed here. This uses our most accurate model.',
+    groups: ADVANCED_GROUPS,
+    predict: predictAdvanced,
+  },
+}
+
+type TabName = keyof typeof TABS
+
+/** The input form with its tabs, and the result next to it. */
 export function PredictionPanel() {
+  const [tabName, setTabName] = useState<TabName>('quick')
   const [result, setResult] = useState<PredictionResult | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const [sentValues, setSentValues] = useState<FeatureValues | null>(null)
   // Changing the key gives the form a fresh, empty start
   const [formKey, setFormKey] = useState(0)
+  const tab = TABS[tabName]
+
+  function reset() {
+    setResult(null)
+    setError(null)
+    setSentValues(null)
+    setFormKey((key) => key + 1)
+  }
+
+  function changeTab(name: TabName) {
+    setTabName(name)
+    reset()
+  }
 
   async function handleSubmit(values: FeatureValues) {
     setLoading(true)
@@ -20,7 +56,7 @@ export function PredictionPanel() {
     setError(null)
     setSentValues(values)
     try {
-      setResult(await predictQuick(values))
+      setResult(await tab.predict(values))
     } catch (e) {
       setError(e instanceof ApiError ? e.message : 'Something went wrong. Please try again.')
     } finally {
@@ -29,20 +65,37 @@ export function PredictionPanel() {
   }
 
   function checkAnother() {
-    setResult(null)
-    setError(null)
-    setSentValues(null)
-    setFormKey((key) => key + 1)
+    reset()
     document.getElementById('feature-form')?.scrollIntoView({ behavior: 'smooth' })
   }
+
+  const tabs = (
+    <div role="group" aria-label="Input method" className="inline-flex rounded-full bg-canvas p-1">
+      {(Object.keys(TABS) as TabName[]).map((name) => (
+        <button
+          key={name}
+          type="button"
+          aria-pressed={name === tabName}
+          disabled={loading}
+          onClick={() => changeTab(name)}
+          className={`h-9 rounded-full px-5 text-sm font-medium transition-colors ${
+            name === tabName ? 'bg-tab text-white shadow-sm' : 'text-muted hover:text-ink'
+          }`}
+        >
+          {TABS[name].label}
+        </button>
+      ))}
+    </div>
+  )
 
   return (
     <div className="grid items-start gap-5 xl:grid-cols-[760fr_452fr]">
       <FeatureForm
-        key={formKey}
-        subtitle="Enter the measurements from the patient’s cell sample, as reported from the microscope image."
-        groups={QUICK_GROUPS}
-        note="Quick Input uses a smaller model. Fill all 30 features in Advanced for a more accurate prediction."
+        key={`${tabName}-${formKey}`}
+        subtitle={tab.subtitle}
+        tabs={tabs}
+        groups={tab.groups}
+        note={tab.note}
         loading={loading}
         onSubmit={handleSubmit}
       />
@@ -52,7 +105,7 @@ export function PredictionPanel() {
         error={error}
         loading={loading}
         values={sentValues}
-        features={QUICK_GROUPS.flatMap((group) => group.features)}
+        features={tab.groups.flatMap((group) => group.features)}
         onCheckAnother={checkAnother}
       />
     </div>
