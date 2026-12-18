@@ -1,15 +1,20 @@
-import { Sidebar } from "./components/layout/Sidebar";
+import { Route, Routes } from "react-router";
+import { AppLayout } from "./components/layout/AppLayout";
+import { PlaceholderPage } from "./pages/PlaceholderPage";
 
 export function App() {
   return (
-    <div className="min-h-dvh lg:pl-[238px]">
-      <Sidebar />
-      <main className="p-10">
-        <h1 className="text-4xl font-bold">BreastCare AI</h1>
-        <p className="mt-2 text-muted">
-          Click the menu: the blue highlight should move.
-        </p>
-      </main>
-    </div>
+    <Routes>
+      {/* Every page inside this Route gets the sidebar and top bar */}
+      <Route element={<AppLayout />}>
+        <Route index element={<PlaceholderPage title="Home" />} />
+        <Route path="predict" element={<PlaceholderPage title="Predict" />} />
+        <Route path="history" element={<PlaceholderPage title="History" />} />
+        <Route path="about" element={<PlaceholderPage title="About" />} />
+        <Route path="insights" element={<PlaceholderPage title="Insights" />} />
+        <Route path="contact" element={<PlaceholderPage title="Contact" />} />
+        <Route path="*" element={<PlaceholderPage title="Page not found" />} />
+      </Route>
+    </Routes>
   );
 }
