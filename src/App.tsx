@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router'
 import { AppLayout } from './components/layout/AppLayout'
+import { HistoryPage } from './pages/HistoryPage'
 import { HomePage } from './pages/HomePage'
 import { PlaceholderPage } from './pages/PlaceholderPage'
 import { PredictPage } from './pages/PredictPage'
@@ -16,7 +17,7 @@ export function App() {
       <Route element={<AppLayout />}>
         <Route index element={<HomePage />} />
         <Route path="predict" element={<PredictPage />} />
-        <Route path="history" element={<PlaceholderPage title="History" />} />
+        <Route path="history" element={<HistoryPage />} />
         <Route path="about" element={<PlaceholderPage title="About" />} />
         <Route
           path="insights"

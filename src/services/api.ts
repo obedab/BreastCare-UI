@@ -1,6 +1,9 @@
 import type {
   BatchResult,
   FeatureValues,
+  HistoryDetail,
+  HistoryPage,
+  HistoryStats,
   Health,
   Insights,
   ModelInfo,
@@ -18,7 +21,7 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
   let body: unknown
   try {
     response = await fetch(API_URL + path, options)
-    body = await response.json()
+    body = response.status === 204 ? null : await response.json()
   } catch {
     // No answer, or an answer that did not come from our API
     throw new ApiError('The BreastCare API is not responding. Check that it is running.')
@@ -63,3 +66,24 @@ export function predictBatch(file: File) {
 }
 
 export const getInsights = () => request<Insights>('/insights')
+
+export interface HistoryFilters {
+  prediction?: 'Benign' | 'Malignant'
+  source?: 'quick' | 'advanced' | 'csv'
+  limit: number
+  offset: number
+}
+
+export function getHistory(filters: HistoryFilters) {
+  const params = new URLSearchParams()
+  for (const [key, value] of Object.entries(filters)) {
+    if (value !== undefined) params.set(key, String(value))
+  }
+  return request<HistoryPage>(`/history?${params}`)
+}
+
+export const getHistoryStats = () => request<HistoryStats>('/history/stats')
+export const getHistoryRecord = (id: number) => request<HistoryDetail>(`/history/${id}`)
+export const deleteHistoryRecord = (id: number) =>
+  request<null>(`/history/${id}`, { method: 'DELETE' })
+export const clearHistory = () => request<null>('/history', { method: 'DELETE' })

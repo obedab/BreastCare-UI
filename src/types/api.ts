@@ -92,3 +92,30 @@ export interface Insights {
   full: ModelComparison
   quick: ModelComparison
 }
+
+export type Source = 'quick' | 'advanced' | 'csv'
+
+export interface HistoryItem {
+  id: number
+  created_at: string
+  source: Source
+  prediction: 'Benign' | 'Malignant'
+  confidence: number
+  probability_benign: number
+  probability_malignant: number
+}
+
+export interface HistoryDetail extends HistoryItem {
+  features: FeatureValues
+}
+
+export interface HistoryPage {
+  total: number
+  items: HistoryItem[]
+}
+
+export interface HistoryStats {
+  total: number
+  benign: number
+  malignant: number
+}
