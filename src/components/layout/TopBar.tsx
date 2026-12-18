@@ -1,14 +1,14 @@
-import { Activity, Menu, UserRound } from "lucide-react";
-import { Link } from "react-router";
+import { Activity, Menu, UserRound } from 'lucide-react'
+import { Link } from 'react-router'
 
 interface TopBarProps {
-  menuOpen: boolean;
-  onOpenMenu: () => void;
+  menuOpen: boolean
+  onOpenMenu: () => void
 }
 
 export function TopBar({ menuOpen, onOpenMenu }: TopBarProps) {
   return (
-    <header className="flex h-[78px] items-center gap-3 bg-white px-4 shadow-sm sm:px-6 lg:pl-10">
+    <header className="flex h-19.5 items-center gap-3 bg-white px-4 shadow-sm sm:px-6 lg:pl-10">
       {/* Only on small screens, where the sidebar is hidden */}
       <button
         type="button"
@@ -24,9 +24,7 @@ export function TopBar({ menuOpen, onOpenMenu }: TopBarProps) {
       <span className="hidden size-11 place-items-center rounded-full bg-canvas text-nav-active sm:grid">
         <Activity size={30} strokeWidth={1.6} aria-hidden="true" />
       </span>
-      <p className="hidden font-medium md:block">
-        AI-Powered Breast Cancer Diagnosis Support
-      </p>
+      <p className="hidden font-medium md:block">AI-Powered Breast Cancer Diagnosis Support</p>
 
       {/* ml-auto pushes this to the right. The model status badge comes in Step 6. */}
       <Link
@@ -38,5 +36,5 @@ export function TopBar({ menuOpen, onOpenMenu }: TopBarProps) {
         <UserRound size={28} className="fill-current" aria-hidden="true" />
       </Link>
     </header>
-  );
+  )
 }

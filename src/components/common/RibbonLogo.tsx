@@ -11,5 +11,5 @@ export function RibbonLogo({ className }: { className?: string }) {
         fill="#fb86d3"
       />
     </svg>
-  );
+  )
 }

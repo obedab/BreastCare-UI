@@ -1,6 +1,6 @@
-import { Route, Routes } from "react-router";
-import { AppLayout } from "./components/layout/AppLayout";
-import { PlaceholderPage } from "./pages/PlaceholderPage";
+import { Route, Routes } from 'react-router'
+import { AppLayout } from './components/layout/AppLayout'
+import { PlaceholderPage } from './pages/PlaceholderPage'
 
 export function App() {
   return (
@@ -16,5 +16,5 @@ export function App() {
         <Route path="*" element={<PlaceholderPage title="Page not found" />} />
       </Route>
     </Routes>
-  );
+  )
 }

@@ -1,9 +1,9 @@
-@import "tailwindcss";
-@import "@fontsource-variable/inter";
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
 
 /* Each --color-x creates classes such as bg-x, text-x and border-x */
 @theme {
-  --font-sans: "Inter Variable", sans-serif;
+  --font-sans: 'Inter Variable', sans-serif;
 
   --color-navy: #0e142f;
   --color-nav-active: #243fa5;
