@@ -1,5 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router'
+import { AboutPage } from './pages/AboutPage'
+import { ContactPage } from './pages/ContactPage'
 import { AppLayout } from './components/layout/AppLayout'
 import { HistoryPage } from './pages/HistoryPage'
 import { HomePage } from './pages/HomePage'
@@ -18,7 +20,7 @@ export function App() {
         <Route index element={<HomePage />} />
         <Route path="predict" element={<PredictPage />} />
         <Route path="history" element={<HistoryPage />} />
-        <Route path="about" element={<PlaceholderPage title="About" />} />
+        <Route path="about" element={<AboutPage />} />
         <Route
           path="insights"
           element={
@@ -27,7 +29,7 @@ export function App() {
             </Suspense>
           }
         />
-        <Route path="contact" element={<PlaceholderPage title="Contact" />} />
+        <Route path="contact" element={<ContactPage />} />
         <Route path="*" element={<PlaceholderPage title="Page not found" />} />
       </Route>
     </Routes>

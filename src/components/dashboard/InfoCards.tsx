@@ -1,4 +1,4 @@
-import { BookOpen, Globe, ShieldCheck, Zap } from 'lucide-react'
+import { Globe, ShieldCheck, Stethoscope, Zap } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { getModelInfo } from '../../services/api'
 import { formatPercent } from '../../utils/format'
@@ -32,9 +32,9 @@ export function InfoCards() {
       color: 'bg-amber-100 text-amber-600 dark:bg-amber-950 dark:text-amber-300',
     },
     {
-      title: 'Support Learning',
-      text: 'For education & research',
-      icon: BookOpen,
+      title: 'Support Clinicians',
+      text: 'Assists expert analysis',
+      icon: Stethoscope,
       color: 'bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300',
     },
     {
