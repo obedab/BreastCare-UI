@@ -1,6 +1,7 @@
 import { Activity, UserRound } from 'lucide-react'
 import { Link } from 'react-router'
 import { RibbonLogo } from '../common/RibbonLogo'
+import { ModelStatusBadge } from './ModelStatusBadge'
 import { ThemeToggle } from './ThemeToggle'
 
 export function TopBar() {
@@ -17,8 +18,9 @@ export function TopBar() {
       </span>
       <p className="hidden font-medium lg:block">AI-Powered Breast Cancer Diagnosis Support</p>
 
-      {/* ml-auto pushes this group to the right. The model status badge comes later. */}
+      {/* ml-auto pushes this group to the right */}
       <div className="ml-auto flex items-center gap-2 sm:gap-3">
+        <ModelStatusBadge />
         <ThemeToggle />
         <Link
           to="/contact"

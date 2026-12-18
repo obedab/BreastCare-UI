@@ -1,0 +1,33 @@
+import type { Health } from '../types/api'
+
+// '/api' in development (Vite passes it on). Set VITE_API_URL when deploying.
+const API_URL = import.meta.env.VITE_API_URL ?? '/api'
+
+/** An error whose message can be shown to the user. */
+export class ApiError extends Error {}
+
+async function request<T>(path: string, options?: RequestInit): Promise<T> {
+  let response: Response
+  let body: unknown
+  try {
+    response = await fetch(API_URL + path, options)
+    body = await response.json()
+  } catch {
+    // No answer, or an answer that did not come from our API
+    throw new ApiError('The BreastCare API is not responding. Check that it is running.')
+  }
+  if (!response.ok) throw new ApiError(errorMessage(body))
+  return body as T
+}
+
+/** FastAPI sends `detail` as a text, or as a list with one entry per wrong field. */
+function errorMessage(body: unknown): string {
+  const detail = (body as { detail?: unknown } | null)?.detail
+  if (typeof detail === 'string') return detail
+  if (Array.isArray(detail)) {
+    return detail.map((e) => `${e.loc.at(-1)}: ${e.msg}`).join('. ')
+  }
+  return 'Something went wrong. Please try again.'
+}
+
+export const getHealth = () => request<Health>('/health')
