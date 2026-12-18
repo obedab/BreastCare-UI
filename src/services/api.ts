@@ -1,4 +1,11 @@
-import type { BatchResult, FeatureValues, Health, ModelInfo, PredictionResult } from '../types/api'
+import type {
+  BatchResult,
+  FeatureValues,
+  Health,
+  Insights,
+  ModelInfo,
+  PredictionResult,
+} from '../types/api'
 
 // '/api' in development (Vite passes it on). Set VITE_API_URL when deploying.
 const API_URL = import.meta.env.VITE_API_URL ?? '/api'
@@ -54,3 +61,5 @@ export function predictBatch(file: File) {
   form.append('file', file)
   return request<BatchResult>('/predict/batch', { method: 'POST', body: form })
 }
+
+export const getInsights = () => request<Insights>('/insights')

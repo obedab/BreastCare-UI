@@ -51,3 +51,44 @@ export interface BatchResult {
   errors: { row: number; problems: string[] }[]
   disclaimer: string
 }
+
+export interface Scores {
+  accuracy: number
+  precision: number
+  recall: number
+  f1: number
+  roc_auc: number
+}
+
+export interface ModelReport {
+  name: string
+  cross_validation: Scores
+  test: Scores & {
+    confusion_matrix: {
+      true_benign: number
+      false_malignant: number
+      false_benign: number
+      true_malignant: number
+    }
+    roc_curve: { fpr: number; tpr: number }[]
+  }
+}
+
+export interface ModelComparison {
+  features: number
+  selected_model: string
+  models: ModelReport[]
+}
+
+export interface Insights {
+  trained_at: string
+  dataset: {
+    rows: number
+    benign: number
+    malignant: number
+    train_rows: number
+    test_rows: number
+  }
+  full: ModelComparison
+  quick: ModelComparison
+}

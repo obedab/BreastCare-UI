@@ -1,8 +1,13 @@
+import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router'
 import { AppLayout } from './components/layout/AppLayout'
 import { HomePage } from './pages/HomePage'
-import { PredictPage } from './pages/PredictPage'
 import { PlaceholderPage } from './pages/PlaceholderPage'
+import { PredictPage } from './pages/PredictPage'
+
+const InsightsPage = lazy(() =>
+  import('./pages/InsightsPage').then((module) => ({ default: module.InsightsPage })),
+)
 
 export function App() {
   return (
@@ -13,7 +18,14 @@ export function App() {
         <Route path="predict" element={<PredictPage />} />
         <Route path="history" element={<PlaceholderPage title="History" />} />
         <Route path="about" element={<PlaceholderPage title="About" />} />
-        <Route path="insights" element={<PlaceholderPage title="Insights" />} />
+        <Route
+          path="insights"
+          element={
+            <Suspense fallback={<p className="p-10 text-muted">Loading…</p>}>
+              <InsightsPage />
+            </Suspense>
+          }
+        />
         <Route path="contact" element={<PlaceholderPage title="Contact" />} />
         <Route path="*" element={<PlaceholderPage title="Page not found" />} />
       </Route>
