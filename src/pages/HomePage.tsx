@@ -11,8 +11,7 @@ export function HomePage() {
         <InfoCards />
         <p className="text-sm text-muted">
           This prediction is intended to support clinical decision-making and does not replace
-          professional diagnosis. BreastCare is a research prototype that has not been clinically
-          validated.
+          professional diagnosis.
         </p>
       </div>
     </>

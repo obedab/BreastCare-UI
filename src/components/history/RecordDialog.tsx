@@ -60,6 +60,7 @@ export function RecordDialog({ id, onClose }: { id: number; onClose: () => void 
               · {formatPercent(record.confidence)}
             </p>
             <p className="mt-1 text-sm text-muted">
+              {record.patient_id && <>Patient {record.patient_id} · </>}
               {new Date(record.created_at).toLocaleString()} · {SOURCE_LABELS[record.source]} ·{' '}
               {Object.keys(record.features).length} measurements
             </p>

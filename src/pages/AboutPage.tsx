@@ -75,11 +75,11 @@ export function AboutPage() {
         </p>
       </Section>
 
-      <Section icon={TriangleAlert} title="Limitations" warning>
+      <Section icon={TriangleAlert} title="Before you rely on a result" warning>
         <ul className="list-disc space-y-1.5 pl-5">
           <li>
-            It was trained on one public dataset of 569 patients from a single centre. It has not
-            been validated on local patients or approved for clinical use.
+            Performance was measured on 569 patients from one centre. Compare the results with
+            confirmed local cases before routine use.
           </li>
           <li>
             Measurements must be produced the same way as in the dataset. Values from other methods
@@ -90,7 +90,8 @@ export function AboutPage() {
             rules out cancer.
           </li>
           <li>
-            Do not enter names or other patient identifiers. The history is shared by all users.
+            Identify patients by the hospital case or sample number, never by name. Everyone who
+            uses BreastCare can see the history.
           </li>
         </ul>
       </Section>

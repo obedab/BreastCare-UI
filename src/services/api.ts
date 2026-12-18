@@ -70,6 +70,7 @@ export const getInsights = () => request<Insights>('/insights')
 export interface HistoryFilters {
   prediction?: 'Benign' | 'Malignant'
   source?: 'quick' | 'advanced' | 'csv'
+  patient?: string // any part of the patient ID
   limit: number
   offset: number
 }

@@ -18,7 +18,8 @@ export function HeroBanner() {
           </span>
         </h1>
         <p className="mt-2 max-w-125 text-base leading-6.5 font-medium text-[#22285c] md:max-w-[46%] lg:text-lg xl:max-w-125 dark:text-indigo-100">
-          Use our AI model to analyze breast tumor characteristics and get an instant prediction.
+          Analyze cell measurements from FNA samples and get an instant benign or malignant
+          assessment to support your diagnosis.
         </p>
       </div>
     </section>

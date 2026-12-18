@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, Eye, LoaderCircle, Trash2 } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Eye, LoaderCircle, Search, Trash2, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { RecordDialog } from '../components/history/RecordDialog'
@@ -19,6 +19,8 @@ const PAGE_SIZE = 20
 export function HistoryPage() {
   const [prediction, setPrediction] = useState<HistoryFilters['prediction']>()
   const [source, setSource] = useState<HistoryFilters['source']>()
+  const [patient, setPatient] = useState<string>()
+  const [patientInput, setPatientInput] = useState('')
   const [offset, setOffset] = useState(0)
   const [page, setPage] = useState<Page | null>(null)
   const [stats, setStats] = useState<HistoryStats | null>(null)
@@ -33,7 +35,7 @@ export function HistoryPage() {
   useEffect(() => {
     let active = true // false if the user changed something before the answer arrived
     Promise.all([
-      getHistory({ prediction, source, limit: PAGE_SIZE, offset }),
+      getHistory({ prediction, source, patient, limit: PAGE_SIZE, offset }),
       getHistoryStats(),
     ]).then(
       ([nextPage, nextStats]) => {
@@ -49,7 +51,7 @@ export function HistoryPage() {
     return () => {
       active = false
     }
-  }, [prediction, source, offset, reloadKey])
+  }, [prediction, source, patient, offset, reloadKey])
 
   function changeFilter(update: () => void) {
     update()
@@ -132,6 +134,45 @@ export function HistoryPage() {
           options={[['', 'All methods'], ...Object.entries(SOURCE_LABELS)]}
           onChange={(v) => changeFilter(() => setSource((v || undefined) as typeof source))}
         />
+        <form
+          role="search"
+          className="flex items-end gap-2"
+          onSubmit={(e) => {
+            e.preventDefault()
+            changeFilter(() => setPatient(patientInput.trim() || undefined))
+          }}
+        >
+          <label className="text-sm">
+            <span className="mb-1 block text-muted">Patient ID</span>
+            <input
+              value={patientInput}
+              onChange={(e) => setPatientInput(e.target.value)}
+              maxLength={64}
+              placeholder="e.g. BC-2026-004"
+              className="h-10 w-48 rounded-lg border border-line bg-surface px-3"
+            />
+          </label>
+          <button
+            type="submit"
+            aria-label="Search patient ID"
+            className="grid size-10 place-items-center rounded-lg bg-nav-active text-white hover:brightness-110"
+          >
+            <Search size={18} aria-hidden="true" />
+          </button>
+          {patient && (
+            <button
+              type="button"
+              aria-label="Clear patient search"
+              onClick={() => {
+                setPatientInput('')
+                changeFilter(() => setPatient(undefined))
+              }}
+              className="grid size-10 place-items-center rounded-lg border border-line hover:bg-canvas"
+            >
+              <X size={18} aria-hidden="true" />
+            </button>
+          )}
+        </form>
       </div>
 
       {error && (
@@ -151,7 +192,9 @@ export function HistoryPage() {
         <div className="rounded-xl border border-dashed border-line p-10 text-center">
           <p className="font-semibold">No predictions found</p>
           <p className="mt-1 text-sm text-muted">
-            {prediction || source ? 'Try other filters, or ' : 'Predictions appear here once you '}
+            {prediction || source || patient
+              ? 'Try other filters, or '
+              : 'Predictions appear here once you '}
             <Link
               to="/predict"
               className="font-medium text-nav-active underline dark:text-indigo-300"
@@ -171,6 +214,7 @@ export function HistoryPage() {
               <thead className="bg-canvas text-muted">
                 <tr>
                   <th className="px-4 py-3 font-medium">#</th>
+                  <th className="px-4 py-3 font-medium">Patient ID</th>
                   <th className="px-4 py-3 font-medium">Date</th>
                   <th className="px-4 py-3 font-medium">Method</th>
                   <th className="px-4 py-3 font-medium">Result</th>
@@ -182,6 +226,9 @@ export function HistoryPage() {
                 {page.items.map((item) => (
                   <tr key={item.id} className="border-t border-line/50">
                     <td className="px-4 py-3 text-muted tabular-nums">{item.id}</td>
+                    <td className="px-4 py-3 font-medium whitespace-nowrap">
+                      {item.patient_id ?? <span className="text-muted">-</span>}
+                    </td>
                     <td className="px-4 py-3 whitespace-nowrap">
                       {new Date(item.created_at).toLocaleString()}
                     </td>

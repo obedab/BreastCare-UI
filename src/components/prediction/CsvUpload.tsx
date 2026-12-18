@@ -1,4 +1,4 @@
-import { Download, FileSpreadsheet, LoaderCircle, Sparkles, Upload, X } from 'lucide-react'
+import { Download, FileSpreadsheet, LoaderCircle, Search, Sparkles, Upload, X } from 'lucide-react'
 import { useState, type DragEvent, type ReactNode } from 'react'
 import { ApiError, predictBatch } from '../../services/api'
 import type { BatchResult } from '../../types/api'
@@ -78,8 +78,9 @@ export function CsvUpload({ tabs }: { tabs: ReactNode }) {
           Upload Patient Measurements
         </h2>
         <p className="mt-1 text-muted">
-          Check many patients at once with a CSV file: one row per patient, with the 30 measurement
-          columns. Extra columns such as id or diagnosis are ignored.
+          Check many patients at once with a CSV file: one row per patient, with a patient ID column
+          (patient_id, case or MRN) and the 30 measurement columns. Use the hospital case or sample
+          number, never the patient's name.
         </p>
         <div className="mt-4">{tabs}</div>
 
@@ -204,6 +205,15 @@ function PreviewTable({ preview }: { preview: Preview }) {
 }
 
 function BatchResults({ batch, fileName }: { batch: BatchResult; fileName: string }) {
+  const [query, setQuery] = useState('')
+  const [only, setOnly] = useState<'' | 'Benign' | 'Malignant'>('')
+  const hasIds = batch.results.some((r) => r.patient_id)
+  const search = query.trim().toLowerCase()
+  const shown = batch.results.filter(
+    (r) =>
+      (!only || r.prediction === only) &&
+      (!search || patientLabel(r).toLowerCase().includes(search)),
+  )
   const stats = [
     { label: 'Patients', value: batch.total, color: 'text-ink' },
     { label: 'Benign', value: batch.benign, color: 'text-benign' },
@@ -243,27 +253,63 @@ function BatchResults({ batch, fileName }: { batch: BatchResult; fileName: strin
           <ul className="mt-2 list-disc space-y-1 pl-5">
             {batch.errors.map((e) => (
               <li key={e.row}>
-                Row {e.row}: {e.problems.join('; ')}
+                <strong>{patientLabel(e)}</strong>
+                {e.patient_id && ` (row ${e.row})`}: {e.problems.join('; ')}
               </li>
             ))}
           </ul>
         </div>
       )}
 
+      {!hasIds && (
+        <p className="text-sm text-muted">
+          This file has no patient ID column, so patients are shown by their row number.
+        </p>
+      )}
+
+      <div className="flex flex-wrap gap-3">
+        <label className="relative min-w-0 flex-1 basis-56 sm:max-w-xs">
+          <span className="sr-only">Find a patient</span>
+          <Search
+            size={16}
+            className="absolute top-1/2 left-3 -translate-y-1/2 text-muted"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={hasIds ? 'Find a patient ID' : 'Find a row number'}
+            className="h-10 w-full rounded-lg border border-line bg-surface pr-3 pl-9 text-sm"
+          />
+        </label>
+        <select
+          aria-label="Show results"
+          value={only}
+          onChange={(e) => setOnly(e.target.value as typeof only)}
+          className="h-10 rounded-lg border border-line bg-surface px-3 text-sm"
+        >
+          <option value="">All results</option>
+          <option value="Benign">Benign only</option>
+          <option value="Malignant">Malignant only</option>
+        </select>
+      </div>
+
       <div className="max-h-112 overflow-auto rounded-xl border border-line/60">
         <table className="w-full text-left text-sm">
           <caption className="sr-only">Prediction for each patient</caption>
-          <thead className="sticky top-0 bg-canvas text-muted">
+          <thead className="sticky top-0 bg-canvas whitespace-nowrap text-muted">
             <tr>
-              <th className="px-4 py-2 font-medium">Row</th>
+              <th className="px-4 py-2 font-medium">Patient</th>
               <th className="px-4 py-2 font-medium">Prediction</th>
               <th className="px-4 py-2 font-medium">Confidence</th>
+              {hasIds && <th className="px-4 py-2 font-medium">Row in file</th>}
             </tr>
           </thead>
           <tbody>
-            {batch.results.map((r) => (
+            {shown.map((r) => (
               <tr key={r.row} className="border-t border-line/50">
-                <td className="px-4 py-2 tabular-nums">{r.row}</td>
+                <td className="px-4 py-2 font-medium whitespace-nowrap">{patientLabel(r)}</td>
                 <td className="px-4 py-2">
                   <span
                     className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
@@ -276,8 +322,16 @@ function BatchResults({ batch, fileName }: { batch: BatchResult; fileName: strin
                   </span>
                 </td>
                 <td className="px-4 py-2 tabular-nums">{formatPercent(r.confidence)}</td>
+                {hasIds && <td className="px-4 py-2 text-muted tabular-nums">{r.row}</td>}
               </tr>
             ))}
+            {shown.length === 0 && (
+              <tr>
+                <td colSpan={4} className="px-4 py-6 text-center text-muted">
+                  No patient matches this search.
+                </td>
+              </tr>
+            )}
           </tbody>
         </table>
       </div>
@@ -285,6 +339,16 @@ function BatchResults({ batch, fileName }: { batch: BatchResult; fileName: strin
       <p className="text-sm text-muted">{batch.disclaimer}</p>
     </section>
   )
+}
+
+/** The patient ID from the file, or the row number when the file has none. */
+function patientLabel(r: { row: number; patient_id?: string | null }) {
+  return r.patient_id ?? `Row ${r.row}`
+}
+
+/** Quote a value when it holds a comma, a quote or a line break. */
+function csvCell(value: string) {
+  return /[",\r\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value
 }
 
 /** Read the header and the first 5 rows. A simple split is enough for a preview. */
@@ -312,17 +376,22 @@ function saveFile(name: string, content: string) {
 }
 
 function downloadTemplate() {
-  const header = COLUMNS.map((c) => c.name).join(',')
-  const example = COLUMNS.map((c) => c.example).join(',')
+  const header = ['patient_id', ...COLUMNS.map((c) => c.name)].join(',')
+  const example = ['BC-0001', ...COLUMNS.map((c) => c.example)].join(',')
   saveFile('breastcare_sample.csv', `${header}\n${example}\n`)
 }
 
 function downloadResults(batch: BatchResult, fileName: string) {
-  const lines = ['row,prediction,confidence,probability_malignant']
+  const lines = ['patient_id,row,prediction,confidence,probability_malignant']
   for (const r of batch.results) {
-    lines.push(
-      `${r.row},${r.prediction},${r.confidence.toFixed(4)},${r.probability_malignant.toFixed(4)}`,
-    )
+    const cells = [
+      csvCell(r.patient_id ?? ''),
+      r.row,
+      r.prediction,
+      r.confidence.toFixed(4),
+      r.probability_malignant.toFixed(4),
+    ]
+    lines.push(cells.join(','))
   }
   saveFile(fileName.replace(/\.csv$/i, '') + '_predictions.csv', lines.join('\n') + '\n')
 }

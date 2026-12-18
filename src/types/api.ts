@@ -37,6 +37,7 @@ export interface ModelInfo {
 
 export interface RowPrediction {
   row: number // 1 is the first row under the header
+  patient_id: string | null // from the file's patient ID column
   prediction: 'Benign' | 'Malignant'
   confidence: number
   probability_benign: number
@@ -48,7 +49,7 @@ export interface BatchResult {
   benign: number
   malignant: number
   results: RowPrediction[]
-  errors: { row: number; problems: string[] }[]
+  errors: { row: number; patient_id: string | null; problems: string[] }[]
   disclaimer: string
 }
 
@@ -99,6 +100,7 @@ export interface HistoryItem {
   id: number
   created_at: string
   source: Source
+  patient_id: string | null
   prediction: 'Benign' | 'Malignant'
   confidence: number
   probability_benign: number
