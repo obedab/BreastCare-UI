@@ -50,11 +50,11 @@ function postJson<T>(path: string, data: unknown): Promise<T> {
 
 export const getHealth = () => request<Health>('/health')
 
-export const predictQuick = (values: FeatureValues) =>
-  postJson<PredictionResult>('/predict/quick', values)
+export const predictQuick = (values: FeatureValues, patientId = '') =>
+  postJson<PredictionResult>('/predict/quick', { ...values, patient_id: patientId })
 
-export const predictAdvanced = (values: FeatureValues) =>
-  postJson<PredictionResult>('/predict', values)
+export const predictAdvanced = (values: FeatureValues, patientId = '') =>
+  postJson<PredictionResult>('/predict', { ...values, patient_id: patientId })
 
 export const getModelInfo = () => request<ModelInfo>('/model-info')
 

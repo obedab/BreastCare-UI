@@ -58,13 +58,13 @@ export function PredictionPanel() {
     reset()
   }
 
-  async function handleSubmit(values: FeatureValues) {
+  async function handleSubmit(values: FeatureValues, patientId: string) {
     setLoading(true)
     setResult(null)
     setError(null)
     setSentValues(values)
     try {
-      setResult(await tab.predict(values))
+      setResult(await tab.predict(values, patientId))
     } catch (e) {
       setError(e instanceof ApiError ? e.message : 'Something went wrong. Please try again.')
     } finally {

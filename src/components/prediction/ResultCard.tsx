@@ -152,6 +152,9 @@ function Result({ result, values, features, onCheckAnother }: ResultProps) {
 
       <div className="flex items-center justify-between gap-3 border-b border-line/60 p-6">
         <div>
+          {result.patient_id && (
+            <p className="text-sm font-medium text-muted">Patient {result.patient_id}</p>
+          )}
           <p className="text-[44px] leading-tight font-bold tracking-tight sm:text-5xl">
             <span className={result.prediction === 'Benign' ? 'text-benign' : 'text-malignant'}>
               {result.prediction}

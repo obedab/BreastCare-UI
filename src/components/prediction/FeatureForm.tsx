@@ -1,4 +1,4 @@
-import { ChartColumn, LoaderCircle, Sparkles } from 'lucide-react'
+import { ChartColumn, IdCard, LoaderCircle, Sparkles } from 'lucide-react'
 import { useState, type ReactNode, type SubmitEvent } from 'react'
 import type { FeatureValues } from '../../types/api'
 import { validate, type FeatureGroup } from '../../utils/features'
@@ -10,7 +10,7 @@ interface FeatureFormProps {
   groups: FeatureGroup[]
   note: string
   loading: boolean
-  onSubmit: (values: FeatureValues) => void
+  onSubmit: (values: FeatureValues, patientId: string) => void
 }
 
 /** A form for any list of measurements: 10 for Quick Input, 30 later for Advanced. */
@@ -18,6 +18,7 @@ export function FeatureForm({ subtitle, tabs, groups, note, loading, onSubmit }:
   const features = groups.flatMap((group) => group.features)
   // What the user typed, kept as text so "0." or "" can be typed freely
   const [values, setValues] = useState<Record<string, string>>({})
+  const [patientId, setPatientId] = useState('')
   // Errors appear only after the first try, not while the user is still typing
   const [showErrors, setShowErrors] = useState(false)
 
@@ -34,7 +35,10 @@ export function FeatureForm({ subtitle, tabs, groups, note, loading, onSubmit }:
       document.getElementById(firstWrong.name)?.focus()
       return
     }
-    onSubmit(Object.fromEntries(features.map((f) => [f.name, Number(values[f.name])])))
+    onSubmit(
+      Object.fromEntries(features.map((f) => [f.name, Number(values[f.name])])),
+      patientId.trim(),
+    )
   }
 
   function fillExample() {
@@ -43,6 +47,7 @@ export function FeatureForm({ subtitle, tabs, groups, note, loading, onSubmit }:
 
   function clear() {
     setValues({})
+    setPatientId('')
     setShowErrors(false)
   }
 
@@ -67,6 +72,26 @@ export function FeatureForm({ subtitle, tabs, groups, note, loading, onSubmit }:
           <button type="button" onClick={clear} className="hover:underline">
             Clear
           </button>
+        </div>
+
+        <div className="mt-5 max-w-sm">
+          <label htmlFor="patient_id" className="flex items-center gap-2 text-[12.5px] font-medium">
+            <IdCard size={16} className="text-muted" aria-hidden="true" />
+            Patient ID <span className="font-normal text-muted">(optional)</span>
+          </label>
+          <input
+            id="patient_id"
+            autoComplete="off"
+            maxLength={64}
+            placeholder="Hospital case or sample number"
+            value={patientId}
+            onChange={(e) => setPatientId(e.target.value)}
+            aria-describedby="patient_id-hint"
+            className="mt-1.5 h-9.75 w-full rounded-lg border border-line bg-surface px-3 placeholder:text-muted/60 focus:ring-2 focus:ring-tab/40 focus:outline-none"
+          />
+          <p id="patient_id-hint" className="mt-1 text-xs text-muted">
+            Used to find this result in History. Never enter the patient&apos;s name.
+          </p>
         </div>
 
         {groups.map((group) => (

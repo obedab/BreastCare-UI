@@ -13,6 +13,7 @@ export type FeatureValues = Record<string, number>
 
 export interface PredictionResult {
   id: number | null
+  patient_id: string | null
   prediction: 'Benign' | 'Malignant'
   confidence: number
   probability_benign: number
