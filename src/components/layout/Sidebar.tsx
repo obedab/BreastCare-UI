@@ -11,7 +11,7 @@ export function Sidebar() {
       <div className="flex items-center gap-3 pt-6.75">
         <RibbonLogo className="h-14.5 w-11.5 shrink-0" />
         <div>
-          <p className="text-[21px] font-semibold tracking-tight">BreastCare AI</p>
+          <p className="text-[21px] font-semibold tracking-tight">BreastCare</p>
           <p className="text-[13px] whitespace-nowrap text-indigo-100">Smart Diagnosis Support</p>
         </div>
       </div>

@@ -1,8 +1,9 @@
-import { Activity, UserRound } from 'lucide-react'
+import { Activity } from 'lucide-react'
 import { Link } from 'react-router'
 import { RibbonLogo } from '../common/RibbonLogo'
 import { ModelStatusBadge } from './ModelStatusBadge'
 import { ThemeToggle } from './ThemeToggle'
+import { UserMenu } from './UserMenu'
 
 export function TopBar() {
   return (
@@ -10,7 +11,7 @@ export function TopBar() {
       {/* Small screens have no sidebar, so the logo is shown here */}
       <Link to="/" className="flex items-center gap-2 lg:hidden">
         <RibbonLogo className="h-9 w-7" />
-        <span className="text-lg font-semibold tracking-tight">BreastCare AI</span>
+        <span className="text-lg font-semibold tracking-tight">BreastCare</span>
       </Link>
 
       <span className="hidden size-11 place-items-center rounded-full bg-canvas text-nav-active lg:grid dark:text-indigo-300">
@@ -22,14 +23,7 @@ export function TopBar() {
       <div className="ml-auto flex items-center gap-2 sm:gap-3">
         <ModelStatusBadge />
         <ThemeToggle />
-        <Link
-          to="/contact"
-          aria-label="Contact the team"
-          title="Contact the team"
-          className="grid size-10 place-items-center rounded-full bg-[#c0cdfd] text-nav-active hover:bg-[#adbdfb] lg:size-12 dark:bg-indigo-950 dark:text-indigo-300 dark:hover:bg-indigo-900"
-        >
-          <UserRound className="size-6 fill-current lg:size-7" aria-hidden="true" />
-        </Link>
+        <UserMenu />
       </div>
     </header>
   )

@@ -11,6 +11,28 @@ export interface Health {
 /** The measurements sent to the API, for example { radius_mean: 14.32 } */
 export type FeatureValues = Record<string, number>
 
+export interface User {
+  id: number
+  full_name: string
+  email: string
+  institution: string
+  role: string
+}
+
+export interface SignupDetails {
+  full_name: string
+  email: string
+  institution: string
+  role: string
+  password: string
+}
+
+export interface AuthResult {
+  token: string
+  expires_at: string
+  user: User
+}
+
 export interface PredictionResult {
   id: number | null
   patient_id: string | null

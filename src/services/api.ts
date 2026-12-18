@@ -1,4 +1,6 @@
+import { SIGNED_OUT_EVENT, clearToken, getToken } from '../auth/session'
 import type {
+  AuthResult,
   BatchResult,
   FeatureValues,
   HistoryDetail,
@@ -8,6 +10,8 @@ import type {
   Insights,
   ModelInfo,
   PredictionResult,
+  SignupDetails,
+  User,
 } from '../types/api'
 
 // '/api' in development (Vite passes it on). Set VITE_API_URL when deploying.
@@ -16,15 +20,25 @@ const API_URL = import.meta.env.VITE_API_URL ?? '/api'
 /** An error whose message can be shown to the user. */
 export class ApiError extends Error {}
 
-async function request<T>(path: string, options?: RequestInit): Promise<T> {
+async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+  // Every request carries the sign-in token, if there is one
+  const token = getToken()
+  const headers = new Headers(options.headers)
+  if (token) headers.set('Authorization', `Bearer ${token}`)
+
   let response: Response
   let body: unknown
   try {
-    response = await fetch(API_URL + path, options)
+    response = await fetch(API_URL + path, { ...options, headers })
     body = response.status === 204 ? null : await response.json()
   } catch {
     // No answer, or an answer that did not come from our API
     throw new ApiError('The BreastCare API is not responding. Check that it is running.')
+  }
+  if (response.status === 401 && token) {
+    // The sign-in expired or was ended: go back to the sign-in page
+    clearToken()
+    window.dispatchEvent(new Event(SIGNED_OUT_EVENT))
   }
   if (!response.ok) throw new ApiError(errorMessage(body))
   return body as T
@@ -49,6 +63,12 @@ function postJson<T>(path: string, data: unknown): Promise<T> {
 }
 
 export const getHealth = () => request<Health>('/health')
+
+export const signup = (details: SignupDetails) => postJson<AuthResult>('/auth/signup', details)
+export const login = (email: string, password: string) =>
+  postJson<AuthResult>('/auth/login', { email, password })
+export const getMe = () => request<User>('/auth/me')
+export const logout = () => request<null>('/auth/logout', { method: 'POST' })
 
 export const predictQuick = (values: FeatureValues, patientId = '') =>
   postJson<PredictionResult>('/predict/quick', { ...values, patient_id: patientId })
