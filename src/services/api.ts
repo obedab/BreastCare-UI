@@ -1,4 +1,4 @@
-import type { FeatureValues, Health, PredictionResult } from '../types/api'
+import type { FeatureValues, Health, ModelInfo, PredictionResult } from '../types/api'
 
 // '/api' in development (Vite passes it on). Set VITE_API_URL when deploying.
 const API_URL = import.meta.env.VITE_API_URL ?? '/api'
@@ -45,3 +45,5 @@ export const predictQuick = (values: FeatureValues) =>
 
 export const predictAdvanced = (values: FeatureValues) =>
   postJson<PredictionResult>('/predict', values)
+
+export const getModelInfo = () => request<ModelInfo>('/model-info')

@@ -20,3 +20,17 @@ export interface PredictionResult {
   features_used: number
   disclaimer: string
 }
+
+export interface ModelSummary {
+  status: ModelStatus
+  name: string
+  features: number
+  test_accuracy: number
+  test_recall: number
+}
+
+export interface ModelInfo {
+  trained_at: string
+  full: ModelSummary
+  quick: ModelSummary
+}
