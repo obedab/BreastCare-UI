@@ -1,4 +1,4 @@
-import type { Health } from '../types/api'
+import type { FeatureValues, Health, PredictionResult } from '../types/api'
 
 // '/api' in development (Vite passes it on). Set VITE_API_URL when deploying.
 const API_URL = import.meta.env.VITE_API_URL ?? '/api'
@@ -30,4 +30,15 @@ function errorMessage(body: unknown): string {
   return 'Something went wrong. Please try again.'
 }
 
+function postJson<T>(path: string, data: unknown): Promise<T> {
+  return request<T>(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  })
+}
+
 export const getHealth = () => request<Health>('/health')
+
+export const predictQuick = (values: FeatureValues) =>
+  postJson<PredictionResult>('/predict/quick', values)

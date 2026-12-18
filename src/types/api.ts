@@ -7,3 +7,16 @@ export interface Health {
   model_status: ModelStatus
   quick_model_status: ModelStatus
 }
+
+/** The measurements sent to the API, for example { radius_mean: 14.32 } */
+export type FeatureValues = Record<string, number>
+
+export interface PredictionResult {
+  id: number | null
+  prediction: 'Benign' | 'Malignant'
+  confidence: number
+  probability_benign: number
+  probability_malignant: number
+  features_used: number
+  disclaimer: string
+}

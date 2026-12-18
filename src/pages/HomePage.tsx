@@ -1,10 +1,13 @@
 import { HeroBanner } from '../components/dashboard/HeroBanner'
+import { PredictionPanel } from '../components/prediction/PredictionPanel'
 
 export function HomePage() {
   return (
     <>
       <HeroBanner />
-      {/* The prediction form and result card come in the next steps */}
+      <div className="px-4 py-7 sm:px-6 lg:pl-10">
+        <PredictionPanel />
+      </div>
     </>
   )
 }
