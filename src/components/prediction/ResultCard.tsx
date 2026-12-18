@@ -13,6 +13,10 @@ import type { FeatureValues, PredictionResult } from '../../types/api'
 import type { Feature } from '../../utils/features'
 import { formatPercent } from '../../utils/format'
 
+/** Shown with every result */
+const DISCLAIMER =
+  'This prediction is intended to support clinical decision-making and does not replace professional diagnosis.'
+
 /** Below this confidence, the card says the result is uncertain. */
 const LOW_CONFIDENCE = 0.7
 
@@ -20,7 +24,7 @@ const LOOKS = {
   Benign: {
     meaning: '(Non-cancerous)',
     sentence: 'these cells look benign',
-    advice: 'Even so, a doctor should confirm this with the usual follow-up.',
+    advice: 'Interpret it together with the clinical examination and imaging findings.',
     headerIcon: CircleCheck,
     shield: ShieldCheck,
     header: 'from-[#024342] to-[#01322c]',
@@ -32,7 +36,7 @@ const LOOKS = {
   Malignant: {
     meaning: '(Cancerous)',
     sentence: 'these cells look malignant',
-    advice: 'Please discuss this result with a doctor, who can order further tests.',
+    advice: 'Confirmation by histopathology is recommended before any treatment decision.',
     headerIcon: TriangleAlert,
     shield: ShieldAlert,
     header: 'from-[#5f0b2c] to-[#430720]',
@@ -189,7 +193,7 @@ function Result({ result, values, features, onCheckAnother }: ResultProps) {
         <div className={`flex gap-3.5 rounded-xl border p-4 ${look.tipBox}`}>
           <Lightbulb size={26} className="mt-0.5 shrink-0" aria-hidden="true" />
           <div className="leading-6">
-            <p className="font-medium">This is not a diagnosis.</p>
+            <p className="font-medium">{DISCLAIMER}</p>
             <p>{look.advice}</p>
           </div>
         </div>

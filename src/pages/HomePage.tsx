@@ -10,8 +10,9 @@ export function HomePage() {
         <PredictionPanel />
         <InfoCards />
         <p className="text-sm text-muted">
-          BreastCare is an educational prototype. Its predictions are experimental and are not a
-          medical diagnosis.
+          This prediction is intended to support clinical decision-making and does not replace
+          professional diagnosis. BreastCare is a research prototype that has not been clinically
+          validated.
         </p>
       </div>
     </>
