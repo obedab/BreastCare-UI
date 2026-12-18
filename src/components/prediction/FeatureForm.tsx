@@ -45,7 +45,7 @@ export function FeatureForm({ subtitle, groups, note, loading, onSubmit }: Featu
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate>
+    <form id="feature-form" onSubmit={handleSubmit} noValidate className="scroll-mt-20">
       <div className="rounded-xl border border-line/60 bg-surface p-4 shadow-sm sm:p-5">
         <h2 className="flex items-center gap-4 text-[21px] font-semibold">
           <ChartColumn
@@ -59,7 +59,7 @@ export function FeatureForm({ subtitle, groups, note, loading, onSubmit }: Featu
 
         <div className="mt-4 flex gap-4 text-sm font-medium text-nav-active dark:text-indigo-300">
           <button type="button" onClick={fillExample} className="hover:underline">
-            Use example values
+            Try a sample patient
           </button>
           <button type="button" onClick={clear} className="hover:underline">
             Clear
@@ -124,7 +124,7 @@ export function FeatureForm({ subtitle, groups, note, loading, onSubmit }: Featu
         ) : (
           <Sparkles size={20} aria-hidden="true" />
         )}
-        {loading ? 'Analyzing…' : 'Predict Diagnosis'}
+        {loading ? 'Analyzing the measurements…' : 'Predict Diagnosis'}
       </button>
     </form>
   )

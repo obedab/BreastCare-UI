@@ -40,3 +40,14 @@
     @apply bg-canvas text-ink antialiased;
   }
 }
+
+/* The confidence bar grows from 0 when a result appears: class animate-grow */
+@theme {
+  --animate-grow: grow 0.8s ease-out;
+
+  @keyframes grow {
+    from {
+      width: 0;
+    }
+  }
+}
