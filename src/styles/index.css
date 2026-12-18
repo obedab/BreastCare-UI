@@ -1,7 +1,10 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/inter';
 
-/* Each --color-x creates classes such as bg-x, text-x and border-x */
+/* dark: classes apply when <html> has the class "dark" */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light colors. Each --color-x creates classes such as bg-x, text-x and border-x */
 @theme {
   --font-sans: 'Inter Variable', sans-serif;
 
@@ -10,11 +13,26 @@
   --color-ink: #0f1437;
   --color-muted: #3d4488;
   --color-canvas: #f7f7fe;
+  --color-surface: #ffffff;
   --color-line: #dcdef7;
   --color-tab: #2179f7;
   --color-ribbon: #f76ac4;
   --color-benign: #0a7a3f;
   --color-malignant: #be1247;
+}
+
+/* Dark colors: the same names get new values, so classes like bg-canvas just work */
+.dark {
+  color-scheme: dark;
+
+  --color-navy: #070a18;
+  --color-ink: #e7e9fb;
+  --color-muted: #a6acd9;
+  --color-canvas: #0b1020;
+  --color-surface: #141a33;
+  --color-line: #262d52;
+  --color-benign: #34d399;
+  --color-malignant: #fb7199;
 }
 
 @layer base {
