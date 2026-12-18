@@ -39,7 +39,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
 
       <aside
         id="sidebar"
-        className={`fixed inset-y-0 left-0 z-30 flex w-[238px] flex-col overflow-y-auto bg-navy px-3.5 text-white transition-[translate,visibility] lg:visible lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-30 flex w-59.5 flex-col overflow-y-auto bg-navy px-3.5 text-white transition-[translate,visibility] lg:visible lg:translate-x-0 ${
           open ? "visible translate-x-0" : "invisible -translate-x-full"
         }`}
       >
@@ -53,8 +53,8 @@ export function Sidebar({ open, onClose }: SidebarProps) {
         </button>
 
         {/* Logo */}
-        <div className="flex items-center gap-3 pt-[27px]">
-          <RibbonLogo className="h-[58px] w-[46px] shrink-0" />
+        <div className="flex items-center gap-3 pt-6.75">
+          <RibbonLogo className="h-14.5 w-11.5 shrink-0" />
           <div>
             <p className="text-[21px] font-semibold tracking-tight">
               BreastCare AI
@@ -73,7 +73,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
               to={to}
               onClick={onClose}
               className={({ isActive }) =>
-                `flex h-[53px] items-center gap-5 rounded-lg px-3.5 text-[17px] transition-colors ${
+                `flex h-13.25 items-center gap-5 rounded-lg px-3.5 text-[17px] transition-colors ${
                   isActive
                     ? "bg-nav-active font-medium"
                     : "text-indigo-100 hover:bg-white/10"
@@ -87,7 +87,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
         </nav>
 
         {/* Card at the bottom */}
-        <div className="relative mt-auto mb-8 shrink-0 overflow-hidden rounded-xl bg-[#1a2041] px-4 pt-7 pb-[78px] text-center leading-5">
+        <div className="relative mt-auto mb-8 shrink-0 overflow-hidden rounded-xl bg-[#1a2041] px-4 pt-7 pb-19.5 text-center leading-5">
           <Heart
             className="mx-auto mb-2 fill-ribbon text-ribbon"
             size={26}
@@ -99,7 +99,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
             viewBox="0 0 211 54"
             preserveAspectRatio="none"
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-[54px] w-full"
+            className="absolute inset-x-0 bottom-0 h-13.5 w-full"
           >
             <path
               d="M0 42C35 8 88-12 140 12s50 8 71 2v40H0Z"

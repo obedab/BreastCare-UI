@@ -8,7 +8,7 @@ export function AppLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-dvh lg:pl-[238px]">
+    <div className="min-h-dvh lg:pl-59.5">
       <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} />
       <TopBar menuOpen={menuOpen} onOpenMenu={() => setMenuOpen(true)} />
       <main>
