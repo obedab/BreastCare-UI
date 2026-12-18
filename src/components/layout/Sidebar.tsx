@@ -1,4 +1,4 @@
-import { Heart } from 'lucide-react'
+import { RibbonHeart } from '../common/RibbonHeart'
 import { NavLink } from 'react-router'
 import { RibbonLogo } from '../common/RibbonLogo'
 import { NAV_LINKS } from './navLinks'
@@ -37,7 +37,7 @@ export function Sidebar() {
 
       {/* Card at the bottom */}
       <div className="relative mt-auto mb-8 shrink-0 overflow-hidden rounded-xl bg-[#1a2041] px-4 pt-7 pb-19.5 text-center leading-5">
-        <Heart className="mx-auto mb-2 fill-ribbon text-ribbon" size={26} aria-hidden="true" />
+        <RibbonHeart className="mx-auto mb-2 h-10 w-11.5" />
         Better Health
         <br />A Healthier Future
         <svg
