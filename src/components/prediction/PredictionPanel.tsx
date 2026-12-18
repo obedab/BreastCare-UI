@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ApiError, predictAdvanced, predictQuick } from '../../services/api'
 import type { FeatureValues, PredictionResult } from '../../types/api'
 import { ADVANCED_GROUPS, QUICK_GROUPS } from '../../utils/features'
+import { CsvUpload } from './CsvUpload'
 import { FeatureForm } from './FeatureForm'
 import { ResultCard } from './ResultCard'
 
@@ -21,6 +22,13 @@ const TABS = {
       'Enter all 30 measurements from the patient’s cell sample: the average, the variation and the most abnormal cells.',
     note: 'All 30 measurements are needed here. This uses our most accurate model.',
     groups: ADVANCED_GROUPS,
+    predict: predictAdvanced,
+  },
+  csv: {
+    label: 'Upload CSV',
+    subtitle: '',
+    note: '',
+    groups: [],
     predict: predictAdvanced,
   },
 }
@@ -70,7 +78,11 @@ export function PredictionPanel() {
   }
 
   const tabs = (
-    <div role="group" aria-label="Input method" className="inline-flex rounded-full bg-canvas p-1">
+    <div
+      role="group"
+      aria-label="Input method"
+      className="grid w-full grid-cols-3 rounded-full bg-canvas p-1 sm:inline-flex sm:w-auto"
+    >
       {(Object.keys(TABS) as TabName[]).map((name) => (
         <button
           key={name}
@@ -78,7 +90,7 @@ export function PredictionPanel() {
           aria-pressed={name === tabName}
           disabled={loading}
           onClick={() => changeTab(name)}
-          className={`h-9 rounded-full px-5 text-sm font-medium transition-colors ${
+          className={`h-9 rounded-full px-2 text-[13px] font-medium whitespace-nowrap transition-colors sm:px-5 sm:text-sm ${
             name === tabName ? 'bg-tab text-white shadow-sm' : 'text-muted hover:text-ink'
           }`}
         >
@@ -87,6 +99,14 @@ export function PredictionPanel() {
       ))}
     </div>
   )
+
+  if (tabName === 'csv') {
+    return (
+      <div className="grid items-start gap-5 xl:grid-cols-[760fr_452fr]">
+        <CsvUpload tabs={tabs} />
+      </div>
+    )
+  }
 
   return (
     <div className="grid items-start gap-5 xl:grid-cols-[760fr_452fr]">

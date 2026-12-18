@@ -1,4 +1,4 @@
-import type { FeatureValues, Health, ModelInfo, PredictionResult } from '../types/api'
+import type { BatchResult, FeatureValues, Health, ModelInfo, PredictionResult } from '../types/api'
 
 // '/api' in development (Vite passes it on). Set VITE_API_URL when deploying.
 const API_URL = import.meta.env.VITE_API_URL ?? '/api'
@@ -47,3 +47,10 @@ export const predictAdvanced = (values: FeatureValues) =>
   postJson<PredictionResult>('/predict', values)
 
 export const getModelInfo = () => request<ModelInfo>('/model-info')
+
+/** Send a CSV file. The browser sets the multipart Content-Type itself. */
+export function predictBatch(file: File) {
+  const form = new FormData()
+  form.append('file', file)
+  return request<BatchResult>('/predict/batch', { method: 'POST', body: form })
+}

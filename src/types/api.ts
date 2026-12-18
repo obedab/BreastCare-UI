@@ -34,3 +34,20 @@ export interface ModelInfo {
   full: ModelSummary
   quick: ModelSummary
 }
+
+export interface RowPrediction {
+  row: number // 1 is the first row under the header
+  prediction: 'Benign' | 'Malignant'
+  confidence: number
+  probability_benign: number
+  probability_malignant: number
+}
+
+export interface BatchResult {
+  total: number
+  benign: number
+  malignant: number
+  results: RowPrediction[]
+  errors: { row: number; problems: string[] }[]
+  disclaimer: string
+}
